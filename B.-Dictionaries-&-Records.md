@@ -81,5 +81,7 @@ cmp(d1,d2) #  0 if equal
 
 ```
 
-
-
+## Indexation List
+```python
+colours = { 1:"red",2:"blue",3:green}
+colours[2] = "yellow"
