@@ -1,0 +1,92 @@
+<html>
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="content-type">
+<style type="text/css">
+@import url('https://themes.googleusercontent.com/fonts/css?kit=zEXgoiT283u5PZslrU_PfzRCIUScbCjq6zTPePzRVN0LihXbjZyW738f9nD6nkJEyFrzx10sKtLv7l-MikKkjmeEctT1-7xO3BjT4LXHsUdpVC4GnMCVAO-vypTNtwX658Hx_74apE7-pJc21ONf34OoLJ4PkHaassuppJxIXfg');.lst-kix_67169xonky5p-8>
+li:before{content:"\0025a0  "}ul.lst-kix_67169xonky5p-1{list-style-type:none}ul.lst-kix_irlju2nwag8e-0{list-style-type:none}ul.lst-kix_67169xonky5p-0{list-style-type:none}ul.lst-kix_67169xonky5p-3{list-style-type:none}ul.lst-kix_67169xonky5p-2{list-style-type:none}.lst-kix_67169xonky5p-2>
+li:before{content:"\0025a0  "}ul.lst-kix_67169xonky5p-8{list-style-type:none}ul.lst-kix_67169xonky5p-5{list-style-type:none}.lst-kix_67169xonky5p-0>
+li:before{content:"\01f34f  "}.lst-kix_67169xonky5p-1>
+li:before{content:"\0025cb  "}ul.lst-kix_67169xonky5p-4{list-style-type:none}ul.lst-kix_67169xonky5p-7{list-style-type:none}ul.lst-kix_67169xonky5p-6{list-style-type:none}.lst-kix_irlju2nwag8e-8>
+li:before{content:"\0025a0  "}.lst-kix_u2e8m6umbv1b-5>
+li:before{content:"\0025a0  "}.lst-kix_u2e8m6umbv1b-4>
+li:before{content:"\0025cb  "}.lst-kix_u2e8m6umbv1b-6>
+li:before{content:"\0025cf  "}.lst-kix_u2e8m6umbv1b-2>
+li:before{content:"\0025a0  "}.lst-kix_u2e8m6umbv1b-3>
+li:before{content:"\0025cf  "}.lst-kix_67169xonky5p-3>
+li:before{content:"\0025cf  "}.lst-kix_67169xonky5p-4>
+li:before{content:"\0025cb  "}.lst-kix_67169xonky5p-5>
+li:before{content:"\0025a0  "}.lst-kix_67169xonky5p-6>
+li:before{content:"\0025cf  "}.lst-kix_67169xonky5p-7>
+li:before{content:"\0025cb  "}.lst-kix_u2e8m6umbv1b-8>
+li:before{content:"\0025a0  "}.lst-kix_u2e8m6umbv1b-7>
+li:before{content:"\0025cb  "}ul.lst-kix_u2e8m6umbv1b-3{list-style-type:none}ul.lst-kix_u2e8m6umbv1b-4{list-style-type:none}ul.lst-kix_u2e8m6umbv1b-5{list-style-type:none}ul.lst-kix_u2e8m6umbv1b-6{list-style-type:none}ul.lst-kix_u2e8m6umbv1b-7{list-style-type:none}ul.lst-kix_u2e8m6umbv1b-8{list-style-type:none}.lst-kix_u2e8m6umbv1b-1>
+li:before{content:"\0025cb  "}.lst-kix_u2e8m6umbv1b-0>
+li:before{content:"\01f427  "}ul.lst-kix_u2e8m6umbv1b-0{list-style-type:none}ul.lst-kix_u2e8m6umbv1b-1{list-style-type:none}ul.lst-kix_u2e8m6umbv1b-2{list-style-type:none}.lst-kix_irlju2nwag8e-3>
+li:before{content:"\0025cf  "}.lst-kix_irlju2nwag8e-4>
+li:before{content:"\0025cb  "}.lst-kix_irlju2nwag8e-7>
+li:before{content:"\0025cb  "}.lst-kix_irlju2nwag8e-5>
+li:before{content:"\0025a0  "}.lst-kix_irlju2nwag8e-6>
+li:before{content:"\0025cf  "}ul.lst-kix_irlju2nwag8e-7{list-style-type:none}ul.lst-kix_irlju2nwag8e-8{list-style-type:none}ul.lst-kix_irlju2nwag8e-5{list-style-type:none}ul.lst-kix_irlju2nwag8e-6{list-style-type:none}ul.lst-kix_irlju2nwag8e-3{list-style-type:none}ul.lst-kix_irlju2nwag8e-4{list-style-type:none}ul.lst-kix_irlju2nwag8e-1{list-style-type:none}ul.lst-kix_irlju2nwag8e-2{list-style-type:none}.lst-kix_irlju2nwag8e-0>
+li:before{content:"\002750  "}.lst-kix_irlju2nwag8e-1>
+li:before{content:"\0025cb  "}.lst-kix_irlju2nwag8e-2>
+li:before{content:"\0025a0  "}ol{margin:0;padding:0}table td,table th{padding:0}.c2{padding-top:0pt;text-indent:36pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:justify;height:12pt}.c3{margin-left:72pt;padding-top:0pt;padding-left:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:justify}.c0{padding-top:20pt;padding-bottom:6pt;line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}.c12{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:12pt;font-family:"Roboto Mono";font-style:normal}.c1{color:#1c4587;font-weight:500;text-decoration:none;vertical-align:baseline;font-size:20pt;font-family:"Ubuntu";font-style:normal}.c13{padding-top:0pt;padding-bottom:0pt;line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}.c11{padding-top:0pt;text-indent:36pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:justify}.c4{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:12pt;font-family:"Roboto";font-style:normal}.c9{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:justify;height:12pt}.c10{text-decoration:none;vertical-align:baseline;font-size:14pt;font-style:normal}.c7{font-family:"IBM Plex Sans";color:#000000;font-weight:400}.c5{background-color:#ffffff;max-width:451.4pt;padding:72pt 72pt 72pt 72pt}.c6{padding:0;margin:0}.c8{font-style:italic}.title{padding-top:0pt;color:#1c4587;font-size:26pt;padding-bottom:3pt;font-family:"Ubuntu";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}.subtitle{padding-top:0pt;color:#434343;font-size:14pt;padding-bottom:0pt;font-family:"Cousine";line-height:1.0;page-break-after:avoid;orphans:2;widows:2;text-align:left}li{color:#000000;font-size:12pt;font-family:"Roboto"}p{margin:0;color:#000000;font-size:12pt;font-family:"Roboto"}h1{padding-top:0pt;color:#1c4587;font-weight:500;font-size:20pt;padding-bottom:0pt;font-family:"Ubuntu";line-height:1.5;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h2{padding-top:0pt;color:#1155cc;font-size:19pt;padding-bottom:0pt;font-family:"Ubuntu";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h3{padding-top:14pt;color:#3c78d8;font-size:20pt;padding-bottom:4pt;font-family:"Ubuntu Condensed";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h4{padding-top:0pt;color:#3d85c6;font-size:20pt;padding-bottom:0pt;font-family:"Cousine";line-height:1.0;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h5{padding-top:0pt;color:#434343;font-size:18pt;padding-bottom:0pt;font-family:"Philosopher";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h6{padding-top:15pt;color:#1155cc;font-size:12pt;padding-bottom:0pt;font-family:"Play";line-height:1.5;page-break-after:avoid;orphans:2;widows:2;text-align:left}</style>
+</head>
+<body class="c5">
+<h1 class="c0" id="h.mo4n2eo2qhi4">
+<span class="c1">
+To Open Python </span>
+</h1>
+<ul class="c6 lst-kix_irlju2nwag8e-0 start">
+<li class="c3">
+<span class="c4">
+In Windows: Command Prompt (window key, cmd, enter)</span>
+</li>
+</ul>
+<ul class="c6 lst-kix_67169xonky5p-0 start">
+<li class="c3">
+<span class="c4">
+In Mac: Open the Terminal (Applications/Utilities/Terminal)</span>
+</li>
+</ul>
+<ul class="c6 lst-kix_u2e8m6umbv1b-0 start">
+<li class="c3">
+<span class="c4">
+In Linux: You know how to open the Terminal (cmd)</span>
+</li>
+</ul>
+<p class="c11">
+<span>
+PUT: </span>
+<span class="c12">
+python</span>
+</p>
+<p class="c11">
+<span class="c4">
+Ready to go</span>
+</p>
+<p class="c2">
+<span class="c4">
+</span>
+</p>
+<p class="c13 subtitle" id="h.ilqlz65xt11y">
+<span class="c7">
+C:\Users\</span>
+<span class="c7 c8">
+Your Name</span>
+<span class="c7 c10">
+&gt;python myfile.py</span>
+</p>
+<p class="c2">
+<span class="c4">
+</span>
+</p>
+<p class="c9">
+<span class="c4">
+</span>
+</p>
+<p class="c2">
+<span class="c4">
+</span>
+</p>
+</body>
+</html>
