@@ -33,6 +33,9 @@ print(i)
 for i in range(100):   #  0 .. 99
 print(i)
 
+for i in range(1, -100, -1):   #  1 , 0, -1 .. -99 
+print(i)
+
 primes = [2, 3, 5, 7]
 for number in primes:
 print(number)
