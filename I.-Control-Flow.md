@@ -1,23 +1,23 @@
-Control Flow
-Conditional statements
+###### Control Flow
+## Conditional statements
 “If” executes the content code when the control expression evaluates to a True boolean value.
 ```python
 dead_parrot = True
 if dead_parrot :
-print("This parrot is dead")
+  print("This parrot is dead")
 
 if dead_parrot :
-print("This parrot is dead")
+  print("This parrot is dead")
 else:
-print("No, he's sleeping")
+  print("No, he's sleeping")
 
 Expected = False 
 Surprise = True
 if Expected:
-print("Can you start again?")
+  print("Can you start again?")
 elif Surprise:
-print("Nobody expected the Spanish Inquisition!!!")
+  print("Nobody expected the Spanish Inquisition!!!")
 else:
-print("Bring the Comfy Cushions")
+  print("Bring the Comfy Cushions")
 
 ```
