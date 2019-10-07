@@ -51,3 +51,19 @@ file.write("Germany\n")
 file.write("Spain\n")
 file.close()
 ```
+ ***
+```python
+file = open(“Countries.txt”,“r”)
+print(file.read())
+'''This will open the Countries.txt file in “read”
+mode and display the entire file.'''
+```
+ ***
+```python
+file = open(“Countries.txt”,“a”)
+file.write(“France\n”)
+file.close()
+'''This will open the Countries.txt file in “append”
+mode, add another line and then close the file.
+If the file.close() line is not included, the
+changes will not be saved to the text file.'''
