@@ -12,4 +12,11 @@ number = int(input("Enter a number: "))
 
 print("Hello ", input("What's your name? "))
 
+selection = input("You wanna continue? Y/y")
+selection.lower()
+if selection == y:
+   print("ok")
+
+
+
 ```
