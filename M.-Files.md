@@ -12,13 +12,13 @@ f = open("demofile.txt", "rt")
 ```
 ### Modes
 ```python
- If you want to read the file, pass in               r
- If you want to read and write the file, pass in     r+
- If you want to read the binary file, pass in        rb
- If you want to read the text file, pass in          rt
- If you want to overwrite the file, pass in          w
- If you want to append to the file, pass in          a
- If you want to create a file, error if exist        x
+ To read the file, pass in               r
+ To read and write the file, pass in     r+
+ To read the binary file, pass in        rb
+ To read the text file, pass in          rt
+ To overwrite the file, pass in          w
+ To append to the file, pass in          a
+ To create a file, error if exist        x
 ```
  ***
 ```python
@@ -40,4 +40,14 @@ f.close()
 import os
 os.remove("demofile.txt")
 ```
-
+ ***
+```python
+'''Creates a file called “Countries.txt”. If one already exists then it will be overwritten with
+a new blank file. It will add three lines of data to the file (the \n forces a new line after
+each entry). It will then close the file, allowing the changes to the text file to be saved.'''
+file = open("Countries.txt","w")
+file.write("Italy\n")
+file.write("Germany\n")
+file.write("Spain\n")
+file.close()
+```
