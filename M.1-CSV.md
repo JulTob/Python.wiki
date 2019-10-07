@@ -51,3 +51,25 @@ Asks the user to enter the data they are searching for. It will display all rows
 that data anywhere in that row.
 starts counting from 0.
 a time.
+
+```python
+import csv
+file = list(csv.reader(open(“Stars.csv”)))
+tmp = []
+for row in file:
+tmp.append(row)
+```
+A .csv file cannot be altered, only added to. If you need to alter the file you need to
+write it to a temporary list. This block of code will read the original .csv file and write it
+to a list called “tmp”. This can then be used and altered as a list
+
+```python
+file = open(“NewStars.csv”,“w”)
+x = 0
+for row in tmp:
+newRec = tmp[x][0] + ”,” + tmp[x][1] + ”,” + tmp[x][2] + ”\n”
+file.write(newRec)
+x = x + 1
+file.close()
+```
+Writes from a list into a new .csv file called “NewStars.csv”.
