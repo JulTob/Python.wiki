@@ -20,3 +20,55 @@ else:
 ***
 The loop condition is True so it keeps iterating — until we set it to False.
 
+***
+# For Looping
+### Iterates over defined ranges.
+```python
+for i in range(1, 100):  #  1 .. 99
+print(i)
+
+for i in range(1, 100, 2):   #  1, 3, 5, ..+2.. , 96, 99 
+print(i)
+
+for i in range(100):   #  0 .. 99
+print(i)
+
+primes = [2, 3, 5, 7]
+for number in primes:
+print(number)
+```
+***
+```python
+for c in “word”:
+print(c)     
+> w
+> o
+> r
+> d
+```
+***
+## Break
+Terminates loop.
+## Continue
+Skip iteration.
+## Pass
+Null statement.
+
+```python
+for i in range(100):   #  0 .. 100
+    if  i % 4 = 0:
+        continue
+    print(i )
+    if  i  > 90:
+        break
+```
+***
+```python
+for n in numbers:
+    if n % 2 == 0:
+            print (n)
+    if n == 237:
+            break
+
+
+
