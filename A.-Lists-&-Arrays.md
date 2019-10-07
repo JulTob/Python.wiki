@@ -1,13 +1,14 @@
 ```python
 my_list = [‘1’, ’2’, ‘3’, ‘4’, ‘5’ ]
-my_list[0]  #  1
-my_list[1:3]  #  2, 3 (3rd = 4, not included)
+my_list[0]     #  1
+my_list[1:3]   #  2, 3 (3rd = 4, not included)
 my_list.pop()  #  Eliminates last, 5
-my_list.append(‘5’)  #  Appends last, 5
-my_list.insert(4, '7')  #  Insert the 4th, 7
-my_list.remove('7')  #  Eliminates 7
-my_list.sort()  #  Sorts
+my_list.append(‘5’)     #  Appends last, 5
+my_list.insert(4, '7')  #  Insert the 4th, 7, and pushes back
+my_list.remove('7')     #  Eliminates 7
+my_list.sort()     #  Sorts
 my_list.reverse()  # Reverse Sorts
+len(my_list)       #Length
 
 print(my_list )
 
@@ -17,6 +18,9 @@ del my_list  #  Deletes list
 
 for item in my_list:   # items is a variable that only exist in the for
     print(“Number “ + item)
+
+if item in my_list:
+   print("Is inside")
 
 [“number “+ item for item in my_list]
 >>> [‘number 1’,’number 2’, ‘number 3’, ‘number 4’, ‘number 5’ ]
