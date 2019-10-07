@@ -1,0 +1,49 @@
+<html>
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="content-type">
+<style type="text/css">
+@import url('https://themes.googleusercontent.com/fonts/css?kit=EKInag-_reUnXVttHT1VWKWpxpJhuRinWys6ccKoRn4znmhFwxMimAD_qBX4RsXDaVQuBpzAlQDvr8qUzbcF-ufB8f--GqRO_qSXNtTjX9-DqCyeD5B2mrLLqaScSF34');ol{margin:0;padding:0}table td,table th{padding:0}.c0{color:#000000;font-weight:400;text-decoration:none;vertical-align:baseline;font-size:12pt;font-family:"Roboto";font-style:normal}.c4{padding-top:20pt;padding-bottom:6pt;line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}.c3{color:#1c4587;font-weight:500;text-decoration:none;vertical-align:baseline;font-size:20pt;font-family:"Ubuntu";font-style:normal}.c2{padding-top:0pt;padding-bottom:0pt;line-height:1.15;orphans:2;widows:2;text-align:justify}.c1{background-color:#ffffff;max-width:451.4pt;padding:72pt 72pt 72pt 72pt}.c5{text-indent:36pt;height:12pt}.c6{font-weight:700}.title{padding-top:0pt;color:#1c4587;font-size:26pt;padding-bottom:3pt;font-family:"Ubuntu";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}.subtitle{padding-top:0pt;color:#434343;font-size:14pt;padding-bottom:0pt;font-family:"Cousine";line-height:1.0;page-break-after:avoid;orphans:2;widows:2;text-align:left}li{color:#000000;font-size:12pt;font-family:"Roboto"}p{margin:0;color:#000000;font-size:12pt;font-family:"Roboto"}h1{padding-top:0pt;color:#1c4587;font-weight:500;font-size:20pt;padding-bottom:0pt;font-family:"Ubuntu";line-height:1.5;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h2{padding-top:0pt;color:#1155cc;font-size:19pt;padding-bottom:0pt;font-family:"Ubuntu";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h3{padding-top:14pt;color:#3c78d8;font-size:20pt;padding-bottom:4pt;font-family:"Ubuntu Condensed";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h4{padding-top:0pt;color:#3d85c6;font-size:20pt;padding-bottom:0pt;font-family:"Cousine";line-height:1.0;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h5{padding-top:0pt;color:#434343;font-size:18pt;padding-bottom:0pt;font-family:"Philosopher";line-height:1.15;page-break-after:avoid;orphans:2;widows:2;text-align:justify}h6{padding-top:15pt;color:#1155cc;font-size:12pt;padding-bottom:0pt;font-family:"Play";line-height:1.5;page-break-after:avoid;orphans:2;widows:2;text-align:left}</style>
+</head>
+<body class="c1">
+<h1 class="c4" id="h.k65wmrsw97i8">
+<span class="c3">
+What is python?</span>
+</h1>
+<p class="c2">
+<span>
+Named after the Monty Python comedy group, Python is a popular general-purpose </span>
+<span class="c6">
+interpreted </span>
+<span class="c0">
+programming language. </span>
+</p>
+<p class="c2">
+<span class="c0">
+It was created by Guido van Rossum, and released in 1991. &ldquo;high-level programming language, and its core design philosophy is all about code readability and a syntax which allows programmers to express concepts in a few lines of code.&rdquo;</span>
+</p>
+<p class="c2">
+<span class="c0">
+It can be used for processing text, numbers, images, scientific data, databases, and files. </span>
+</p>
+<p class="c2">
+<span class="c0">
+Python code is stored in text scripts. It can also be compiled.</span>
+</p>
+<p class="c2">
+<span class="c0">
+Contains Object Oriented and Functional Programming..</span>
+</p>
+<p class="c2">
+<span class="c0">
+Open.</span>
+</p>
+<p class="c2">
+<span class="c0">
+It became a popular language for non-IT and beginners, and it eventually transversed to all programming.</span>
+</p>
+<p class="c2 c5">
+<span class="c0">
+</span>
+</p>
+</body>
+</html>
