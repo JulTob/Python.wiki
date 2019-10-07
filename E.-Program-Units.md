@@ -5,7 +5,7 @@
 `python3 program.py`
 
 ## Processes
-A program can be subdivided in processes
+A program can be subdivided in processes. And by <strong> can </strong> I mean <strong> should </strong>
 ```python
 def get_name():
   user_name = input("Enter name: ")
