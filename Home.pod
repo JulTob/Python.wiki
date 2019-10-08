@@ -44,6 +44,12 @@ It became a popular language for non-IT and beginners, and it eventually transve
 <p class="c2 c5">
 <span class="c0">
 </span>
+
+
+<h4> To get some help about a function of python write 
+
+<code> help(functionName)
+
 </p>
 </body>
 </html>
