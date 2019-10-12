@@ -59,3 +59,11 @@ kingslayers = [
 kingslayers.append("Jon")
 for ks in kingslayer:
     print ("The curse of the Kingslayer got " + kingslayers[ks])
+```
+***
+```python
+fruits=[]
+fruits.append(‘Apple’)
+fruits.append(‘Mango’)
+fruits.append(‘Orange’)
+print(fruits)
