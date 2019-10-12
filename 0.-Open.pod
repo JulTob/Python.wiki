@@ -34,7 +34,7 @@ li:before{content:"\0025a0  "}ol{margin:0;padding:0}table td,table th{padding:0}
 <body class="c5">
 <h1 class="c0" id="h.mo4n2eo2qhi4">
 <span class="c1">
-To Open Python </span>
+📖 To Open Python </span>
 </h1>
 <ul class="c6 lst-kix_irlju2nwag8e-0 start">
 <li class="c3">
