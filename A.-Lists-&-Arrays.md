@@ -69,3 +69,7 @@ fruits.append(‘Apple’)
 fruits.append(‘Mango’)
 fruits.append(‘Orange’)
 print(fruits)
+```
+***
+```python
+L = [1, 'a', max, 3 + 4j, 'Hello, world!']
