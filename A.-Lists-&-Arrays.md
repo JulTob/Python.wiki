@@ -2,7 +2,9 @@
 my_list = [‘1’, ’2’, ‘3’, ‘4’, ‘5’ ]
 my_list[0]     #  1
 my_list[1:3]   #  2, 3 (3rd = 4, not included)
-my_list.pop()  #  Eliminates last, 5, and returns the value
+
+my_list.pop()   #  Eliminates last, 5, and returns the value
+my_list.pop(2)  #  Eliminates at 2, and returns the value
 my_list.append(‘5’)     #  Appends last, 5
 my_list.insert(4, '7')  #  Insert the 4th, 7, and pushes back
 my_list.remove('7')     #  Eliminates 7
