@@ -16,6 +16,10 @@ def triangle_area(base, height):
     area = 0.5 * base * height 
     return area
 
+triangle_area(base=3, height=4)
+triangle_area(3, 4)
+
+
 
 
 def set_global_var:
