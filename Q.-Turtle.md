@@ -1,5 +1,6 @@
 ## `import turtle`
 ```python
+import turtle
 
 screen = turtle.screen()
 
