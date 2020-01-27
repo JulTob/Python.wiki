@@ -25,20 +25,20 @@ The loop condition is True so it keeps iterating — until we set it to Fals
 ### Iterates over defined ranges.
 ```python
 for i in range(1, 100):  #  1 .. 99
-print(i)
+   print(i)
 
 for i in range(1, 100, 2):   #  1, 3, 5, ..+2.. , 96, 99 
-print(i)
+   print(i)
 
 for i in range(100):   #  0 .. 99
-print(i)
+   print(i)
 
 for i in range(1, -100, -1):   #  1 , 0, -1 .. -99 
-print(i)
+   print(i)
 
 primes = [2, 3, 5, 7]
 for number in primes:
-print(number)
+    print(number)
 ```
 ***
 ```python
