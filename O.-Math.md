@@ -14,6 +14,7 @@ num = float(input("What number? "))
 
 # Trigonometry
 pi = math.pi    # To 15 decimal places
+   ##  import math
 
 #  Arithmetics
 x // y   # Divisor
