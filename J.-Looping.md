@@ -43,7 +43,7 @@ for number in primes:
 ***
 ```python
 for c in “word”:
-print(c)     
+   print(c)     
 > w
 > o
 > r
