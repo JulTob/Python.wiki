@@ -1,4 +1,15 @@
 ## `import csv`
+Types of files
+```python
+w    write and overwrite if exists
+x    Create, and crash if exists
+r    Read
+a    Open to append
+```
+
+```python
+import csv
+```
 
 ```python
 file = open (“Stars.csv”,“w”)
