@@ -1,5 +1,30 @@
 # Open
 ```python
+### Modes
+# w  Write mode, overwritten
+# r  Read 
+# a  Append
+
+file = open("ToDo.txt","w")
+file.write("Jane\n")
+file.write("Mery\n")
+file.write("Chris Hemsworth\n")
+file.close()
+```
+
+```python
+file = open("ToDo.txt","r")
+print(file.read())
+```
+
+```python
+file = open("ToDo.txt","a")
+file.write("Rihanna")
+file.close()
+```
+
+
+```python
 with open('photo.jpg', 'r+') as file_handle:
 jpg_data = file_handle.read()
 file_handle.close
