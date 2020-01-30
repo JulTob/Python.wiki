@@ -15,14 +15,13 @@ display, referred to as “window”, adds a title
 and defines the size of the window.
 
 ```python
-label = Label(window, text = “Enter number:”)
-label.place(x = 30, y = 50)
+label = Label( label.place(x = 30, y = 50)text = “Enter number:”)
 ```
 Adds text to the screen displaying the message shown.
 
 ```python
 entry_box = Entry (text = 0)
-```
+```label.place(x = 30, y = 50)
 Creates a blank entry box. Entry boxes can be used by
 the user to input data or used to display output.
 
@@ -44,10 +43,10 @@ output_box [“fg”] = “white”
 Specifies the font colour of the object.
 
 ```python
-output_box [“relief”] = “sunken”
+output_box [“relief”] = “raised”
 ```
-Specifies the style of the box. This can be flat,
-raised, sunken, grooved and ridged.
+Specifies the style of the box. This can be `flat`,
+`raised`, `sunken`, `grooved` and `ridged`.
 
 ```python
 list_box = Listbox()
@@ -89,7 +88,7 @@ with message boxes.
 answer = output_txt[“text”]
 ```
 Obtains the contents of a message box and
-stores it in a variable called answer. This does
+stores it in a variable called `answer`. This does
 not work with an entry box.
 
 ```python
