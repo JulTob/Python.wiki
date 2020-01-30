@@ -15,10 +15,10 @@ display, referred to as “window”, adds a title
 and defines the size of the window.
 
 ```python
-label = Label(text = “Enter number:”)
+label = Label(window, text = “Enter number:”)
+label.place(x = 30, y = 50)
 ```
-Adds text to the screen displaying the message
-shown.
+Adds text to the screen displaying the message shown.
 
 ```python
 entry_box = Entry (text = 0)
