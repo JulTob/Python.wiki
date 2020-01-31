@@ -1,4 +1,17 @@
-###### Control Flow
+# Control Flow
+## `If`
+```python
+if <TestExpression>:
+    <Block>
+```
+## `If-else`
+```python
+if <TestExpression>:
+    <BlockIf>
+else:
+    <BlockElse>
+```
+
 ## Conditional statements
 “If” executes the content code when the control expression evaluates to a True boolean value.
 ```python
