@@ -34,3 +34,24 @@ else:
   print("Bring the Comfy Cushions")
 
 ```
+
+
+# Control Optimization
+```python
+def is_friend(String):
+  result = False
+  if String[0]=='D':
+    result=True
+    return result
+  if String[0]=='N':
+    result=True
+    return result
+  return result
+
+## Can be combined as
+def is_friend(String):
+  result = False
+  if String[0]=='D' or String[0]=='N':
+    result=True
+    return result
+  return result``` 
