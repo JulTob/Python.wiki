@@ -11,6 +11,12 @@ if <TestExpression>:
 else:
     <BlockElse>
 ```
+### Or
+```python
+ <Expression> or <Expression>
+```
+If the first statement is true the second one is not evaluated. Evaluates left to right.
+
 
 ## Conditional statements
 “If” executes the content code when the control expression evaluates to a True boolean value.
