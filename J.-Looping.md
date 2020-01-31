@@ -24,6 +24,38 @@ else:
 ```
 ***
 The loop condition is True so it keeps iterating — until we set it to False.
+```python
+i=0
+while i<10:
+    print i
+    i= i+1
+```
+```python
+def print_numbers(n):
+    i=1
+    while i<=n:
+        print i
+        i= i+1
+```
+```python
+
+def factorial(n):
+    fact=1
+    i=1
+    while i<=n:
+        fact=i*fact
+        i= i+1
+    return fact
+```
+
+### While Break
+```python
+while <TestExpression>:       0 to ∞ times
+    <Block>
+    if <BreakTest>:
+        break
+```
+
 
 ***
 # For Looping
