@@ -2,6 +2,10 @@
 ## While Looping
 While the statement is True, the code inside the block will be executed
 ```python
+while <TestExpression>:       0 to ∞ times
+    <Block>
+```
+```python
 Romani_ite_domum = 1
 while Romani_ite_domum <= 100:
     print("Romani ite domum")
