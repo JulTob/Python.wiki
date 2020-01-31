@@ -27,6 +27,38 @@ def set_global_var:
     f = 101
 
 
+```
+
+A function does not change the external values of the variables.
+The internal variables only exist in execution.
+```python
+def sum (a,b):
+    print “a is”,a 
+          a= a+b
+    print “a is”,a 
+    return a
+a=2
+b= 123
+print (sum (a,b) )
+
+
+print(a)
+# a doesn’t change 
+
+
+
+
+
+
+
+
+>> a is 2
+a is 125
+125
+
+>> 2
+
+
 
 
 def sounds( vocal = 'a', length = 1):
