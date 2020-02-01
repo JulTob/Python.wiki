@@ -14,7 +14,9 @@ file.close()
 
 ```python
 file = open("ToDo.txt","r")
+line = file.readline()
 print(file.read())
+file.close()
 ```
 
 ```python
@@ -22,7 +24,12 @@ file = open("ToDo.txt","a")
 file.write("Rihanna")
 file.close()
 ```
-
+```python
+file = open("ToDo.txt","r")
+for line in file:
+  print(line, end = '')
+file.close()
+```
 
 ```python
 with open('photo.jpg', 'r+') as file_handle:
@@ -43,7 +50,7 @@ f = open("demofile.txt", "rt")
  To read the text file, pass in          rt
  To overwrite the file, pass in          w
  To append to the file, pass in          a
- To create a file, error if exist        x
+ To create a file, error if exist     file.close()file.close()file.close()   x
 ```
  ***
 ```python
@@ -92,3 +99,28 @@ file.close()
 mode, add another line and then close the file.
 If the file.close() line is not included, the
 changes will not be saved to the text file.'''
+
+
+```python
+inputFile = open (‘myfile.txt’, 'r')
+
+outputFile = open (‘myoutputfile.txt’, 'w')
+
+ 
+
+msg = inputFile.read(10)
+
+ 
+
+while len(msg):
+
+    outputFile.write(msg)
+
+    msg = inputFile.read(10)    
+
+    
+
+inputFile.close()
+
+outputFile.close()
+```
