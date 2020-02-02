@@ -13,6 +13,7 @@
 |{N}| N ocurrences | [0-9]{3} | |
 | {N,M} | N to M ocurrences | [0-9]{5,9} | |
 | [...] | any single character | [aeiou] | |
+| | | b[aei]t | bat, bet, bit |
 | [..x-y..] | Any char in rane x to y | [0-9],[A-Za-z] | |
 | [^...] | Do not match | [^aeiou], [^A-Za-z0-9_] | |
 | (*\|+\|?]{})? | Apply "non-greedy" of symbol | .*?[a-z] | |
