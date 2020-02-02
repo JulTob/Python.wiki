@@ -28,6 +28,9 @@
 | \s | WhiteSpace | |
 | \S | Not | |
 | \b | Word Boundary | |
+|    | \bthe | Word that stars with "the" |
+|    | \bthe\b | Only "the" |
+|    | \Bthe | String that contains but not begins with "the" |
 | \N | Subgroup N | \16 |
 | \A (\Z) | Start (end) of string | |
 
