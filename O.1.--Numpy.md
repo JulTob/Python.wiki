@@ -116,7 +116,26 @@ a = np.array( [ [1, 2], [2, 1] ] )
 b = a.flatten()
 c = np.ravel(a)
 d = a.ravel()
+```
+# 1D NumPy Array
+```python
+array(a)      
+   # Create an array from yhe list `a`
+linspace(start, stop, num)
+   # Returns num evenly spaced numbers over an interval from start to stop inclusive. (num=50 if omitted)
+logspace(start, stop, num)  
+   # Returns num logarithmically spaced numbers over an interval from 10^start to 10^stop,inclusive. (num=50 if omitted)
+arange([start,] stop[, step], dtype=None)
+   #   Returns data points from start to end, exclusive, evenly spaced by step. (step=1 if omitted. start=0 and step=1 if both are omitted.)
+zeros(num, dtype=float)
+   #  Returns an array of 0s with num elements. Optional dtype argument can be used to set the data type; left unspecified, a float array is made.
+ones(num, dtype=float)
+   #  Returns an array of 1s with num elements. Optional dtype argument can be used to set the data type; left unspecified, a float array is made.
 
+```
+
+
+```python
 a = np.arange(12)
 b = np.reshape(a, (3, 4) )
 c = b.reshape( (2, 6) )
