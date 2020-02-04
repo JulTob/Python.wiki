@@ -1,4 +1,22 @@
-#### import math
+# Already included Mathematic Functionalities.
+```python
+
+help()
+
+dir()
+dir(__builtins__)
+
+round()
+pow()
+
+# Complex Numbers
+3+4j
+```
+
+
+
+
+## import math
 ```python
 
 # Rounds
