@@ -1,0 +1,129 @@
+# `import numpy`
+```python
+
+import math
+import numpy as np
+
+
+dir(numpy)
+
+
+pi = np.pi
+radian = 2 * pi
+degree = 360
+complex = 3 + 4j
+x = 1.0
+euler = np.e
+
+math.sin(radian)
+numpy.sin(radian)
+numpy.sin(complex)
+
+from numpy import sin, log, cos
+sin(x)  # works
+
+from numpy import *
+#-- Functions:
+sqrt(x)   square root of x
+exp(x)    exponential of x     e^x
+log(x)    natural log of x,    ln(x)
+log10(x)  base 10 log of x
+
+degrees(x) converts x from radians to degrees
+radians(x) converts x from degrees to radians
+
+sin(x)    sine of x (x in radians)
+cos(x)    cosine x (x in radians)
+tan(x)    tangent x (x in radians)
+arcsin(x) Arc sine (in radians) of x
+arccos(x) arc cosine (in radians) of x
+arctan(x) arc tangent (in radians) of x
+
+fabs(x)   absolute value of x
+ 
+math.factorial(n) n! of an integer
+
+round(x) rounds a float to nearest integer
+floor(x) rounds a float down to nearest integer
+ceil(x)  rounds a float up to nearest integer
+
+sign(x) −1 if x < 0, +1 if x > 0, 0 if x = 0
+
+```
+***
+### Array Class
+```python
+A = np.array( [ [2, 3, 5], [7, 11, 13] ] )
+A[0]    #  [ [2, 3, 5]
+A[0][1] #  3
+a = np.zeros(2)  # = [0,0;0,0]
+a = np.zeros((2,3))  
+# = [0, 0, 0;
+#    0, 0, 0]
+a = np.ones(4)  
+a = np.eye(3)  
+N = 4
+column = np.zeros((N,1)) 
+row = np.zeros((1,N)) 
+np.size(a)
+a.size()
+a.shape()
+a.sum()
+a.mean()
+a.std()
+```
+Evenly Spaced
+```python
+from = 2
+to = 6
+step = 0.5
+n_steps = 100
+count_from_zero = np.arange(to)
+count_up = np.arange(from,to) #last might not be to
+ruler = np.arange(from,to,step)
+help(np.arange)
+np.linspace(from,to,n_steps) # last is "to" in n_steps
+
+
+x_min = 0
+x_max = 10
+dx = 0.1
+x_array = np.arange(x_min, x_max + dx, dx)
+```
+Concatenation
+```python
+np.hstack()
+np.vstack()
+
+a = np.zeros( (2, 3) )
+b = np.ones( (2, 3) )
+h = np.hstack( [a, b] )
+v = np.vstack( [a, b] )
+```
+Slicing
+```python
+N = np.size(A, 1)
+x = A[0:N:1, 0]
+y = A[0:N:1, 1]
+
+x = A[:, 0]
+y = A[:, 1]
+```
+Flatenning and reshapping 
+```python
+
+a = np.array( [ [1, 2], [2, 1] ] )
+b = a.flatten()
+c = np.ravel(a)
+d = a.ravel()
+
+a = np.arange(12)
+b = np.reshape(a, (3, 4) )
+c = b.reshape( (2, 6) )
+d = c.reshape( (2, 3, 2) )
+```
+
+***
+### Random
+```numpy
+r = np.random.random(4)
