@@ -48,30 +48,33 @@ ceil(x)  rounds a float up to nearest integer
 
 sign(x) −1 if x < 0, +1 if x > 0, 0 if x = 0
 
-```
-***
-### Array Class
-```python
+# Matrizes 
+zeros(n)  # square n-matrix of zeros
+zeros(n,m) # nxm-matrix of zeros
+zeros(d_size)  # Multidimensional Matrix of dimensions and size 
+ones()    # Same as zeros but with ones
+eye()     # Diagonal ones
+
 A = np.array( [ [2, 3, 5], [7, 11, 13] ] )
-A[0]    #  [ [2, 3, 5]
-A[0][1] #  3
-a = np.zeros(2)  # = [0,0;0,0]
-a = np.zeros((2,3))  
-# = [0, 0, 0;
-#    0, 0, 0]
+A[0]     
+  #  [2, 3, 5]
+A[0][1]   
+  #  3
+
 a = np.ones(4)  
 a = np.eye(3)  
-N = 4
+NxM = a.shape
+Size = a.size
+
 column = np.zeros((N,1)) 
 row = np.zeros((1,N)) 
 np.size(a)
-a.size()
-a.shape()
+
 a.sum()
 a.mean()
 a.std()
 ```
-Evenly Spaced
+# Evenly Spaced
 ```python
 from = 2
 to = 6
@@ -89,7 +92,8 @@ x_max = 10
 dx = 0.1
 x_array = np.arange(x_min, x_max + dx, dx)
 ```
-Concatenation
+
+# Concatenation
 ```python
 np.hstack()
 np.vstack()
