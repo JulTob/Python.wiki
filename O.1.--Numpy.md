@@ -11,9 +11,8 @@ dir(numpy)
 pi = np.pi
 radian = 2 * pi
 degree = 360
-complex = 3 + 4j
-x = 1.0
 euler = np.e
+
 
 math.sin(radian)
 numpy.sin(radian)
