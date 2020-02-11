@@ -84,3 +84,12 @@ x = x + 1
 file.close()
 ```
 Writes from a list into a new .csv file called “NewStars.csv”.
+
+***
+
+This method only works for text-based files. First open the file (File -> Open) in the Input tab, then enter the following in the Source tab:
+```python
+import sys
+data = sys.stdin.read()
+print(data)
+```
