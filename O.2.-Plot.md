@@ -3,16 +3,18 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-
-Line Plot
-
+```
+# Line Plot
+```Python
 import matplotlib.pyplot as plt
 
 fig = plt.figure()
 plt.plot([1,2,3,4])
 plt.ylabel('some numbers')
 fig.savefig("plot.png")
-Bar Plot
+```
+# Bar Plot
+```python
 import pandas as pd
 import matplotlib
 
