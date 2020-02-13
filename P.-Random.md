@@ -1,5 +1,5 @@
-# Random
-## `import random`
+# 🐍 Random
+
 ```python
 import random
 
