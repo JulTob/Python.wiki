@@ -9,7 +9,7 @@
 </p>
 <p class="c2">
 <span class="c0">
-🤔💭 It was created by Guido van Rossum, and released in 1991. <i> &ldquo;Its core design philosophy is all about code readability and a syntax which allows programmers to express concepts in a few lines of code.&rdquo; </i> </span>
+🤔💭 It was created by <i>Guido van Rossum</i>, and released in 1991. <i> &ldquo;Its core design philosophy is all about code readability and a syntax which allows programmers to express concepts in a few lines of code.&rdquo; </i> </span>
 </p>
 <p class="c2">
 <span class="c0">
