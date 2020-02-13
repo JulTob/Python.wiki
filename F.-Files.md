@@ -1,4 +1,11 @@
-# Open
+# 🐍 Open
+
+🐍 When we want to read or write a file (say on your hard drive), we first must open the file. Opening the file communicates with your operating system, which knows where the data for each file is stored. 
+
+🐍 If the open is successful, the operating system returns us a file handle. The file handle is not the actual data.
+
+🐍 If the file does not exist, open will fail.
+
 ```python
 ### Modes
 # w  Write mode, overwritten
