@@ -93,3 +93,9 @@ import sys
 data = sys.stdin.read()
 print(data)
 ```
+This method only works for text-based files. First open the file (File -> Open) in the Input tab, then enter the following in the Source tab:
+```
+import sys
+data = sys.stdin.read()
+print(data)
+```
