@@ -131,3 +131,27 @@ inputFile.close()
 
 outputFile.close()
 ```
+***
+
+# 🐑 Count lines
+```Python
+def count_lines(file_name):
+   File = open(file_name)
+   count = 0
+   for line in File:
+      count = count + 1
+   return count
+```
+# 🐙 Head
+```Python
+def head(file_name):
+   size = count_lines(file_name)
+   if size<20:
+      n_prints = size
+   else:
+      n_prints = 20
+   File = open(file_name)
+   text = File.read()
+   print(inp[:n_prints])
+
+```
