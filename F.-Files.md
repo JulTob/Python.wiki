@@ -157,5 +157,5 @@ def head(file_name):
          break
       print(line)
       counter += 1
-
+    return counter
 ```
