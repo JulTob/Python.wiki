@@ -151,7 +151,11 @@ def head(file_name):
    else:
       n_prints = 20
    File = open(file_name)
-   text = File.read()
-   print(inp[:n_prints])
+   counter = 0
+   for line in File
+      if counter > n_prints:
+         break
+      print(line)
+      counter += 1
 
 ```
