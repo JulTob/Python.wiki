@@ -11,21 +11,23 @@
 # w  Write mode, overwritten
 # r  Read 
 # a  Append
-
+```
+# ✍🏼 Write
+```python
 file = open("ToDo.txt","w")
 file.write("Jane\n")
 file.write("Mery\n")
 file.write("Chris Hemsworth\n")
 file.close()
 ```
-
+# 📜 Read 
 ```python
 file = open("ToDo.txt","r")
 line = file.readline()
 print(file.read())
 file.close()
 ```
-
+# 📑 Append
 ```python
 file = open("ToDo.txt","a")
 file.write("Rihanna")
