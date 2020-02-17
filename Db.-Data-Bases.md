@@ -58,3 +58,94 @@ Tracks:
 ('Thunderstruck', 20)
 ('My Way', 15) 
 ```
+
+Our for loop finds two rows, and each row is a Python tuple with the first value as the title and the second value as the number of plays.
+Note: You may see strings starting with u' in other books or on the Internet. This was an indication in Python 2 that the strings are Unicode* strings that are capable of storing non-Latin character sets. In Python 3, all strings are unicode strings by default.*
+At the very end of the program, we execute an SQL command to DELETE the rows we have just created so we can run the program over and over. The DELETE command shows the use of a WHERE clause that allows us to express a selection criterion so that we can ask the database to apply the command to only the rows that match the criterion. In this example the criterion happens to apply to all the rows so we empty the table out so we can run the program repeatedly. After the DELETE is performed, we also call commit() to force the data to be removed from the database.
+Structured Query Language summary
+
+So far, we have been using the Structured Query Language in our Python examples and have covered many of the basics of the SQL commands. In this section, we look at the SQL language in particular and give an overview of SQL syntax.
+Since there are so many different database vendors, the Structured Query Language (SQL) was standardized so we could communicate in a portable manner to database systems from multiple vendors.
+A relational database is made up of tables, rows, and columns. The columns generally have a type such as text, numeric, or date data. When we create a table, we indicate the names and types of the columns:
+CREATE TABLE Tracks (title TEXT, plays INTEGER)
+To insert a row into a table, we use the SQL INSERT command:
+INSERT INTO Tracks (title, plays) VALUES ('My Way', 15)
+The INSERT statement specifies the table name, then a list of the fields/columns that you would like to set in the new row, and then the keyword VALUES and a list of corresponding values for each of the fields.
+The SQL SELECT command is used to retrieve rows and columns from a database. The SELECT statement lets you specify which columns you would like to retrieve as well as a WHERE clause to select which rows you would like to see. It also allows an optional ORDER BY clause to control the sorting of the returned rows.
+SELECT * FROM Tracks WHERE title = 'My Way'
+Using * indicates that you want the database to return all of the columns for each row that matches the WHERE clause.
+Note, unlike in Python, in a SQL WHERE clause we use a single equal sign to indicate a test for equality rather than a double equal sign. Other logical operations allowed in a WHERE clause include <, >, <=, >=, !=, as well as AND and OR and parentheses to build your logical expressions.
+You can request that the returned rows be sorted by one of the fields as follows:
+SELECT title,plays FROM Tracks ORDER BY title
+To remove a row, you need a WHERE clause on an SQL DELETE statement. The WHERE clause determines which rows are to be deleted:
+DELETE FROM Tracks WHERE title = 'My Way'
+It is possible to UPDATE a column or columns within one or more rows in a table using the SQL UPDATE statement as follows:
+UPDATE Tracks SET plays = 16 WHERE title = 'My Way'
+The UPDATE statement specifies a table and then a list of fields and values to change after the SET keyword and then an optional WHERE clause to select the rows that are to be updated. A single UPDATE statement will change all of the rows that match the WHERE clause. If a WHERE clause is not specified, it performs the UPDATE on all of the rows in the table.
+These four basic SQL commands (INSERT, SELECT, UPDATE, and DELETE) allow the four basic operations needed to create and maintain data.
+Spidering Twitter using a database
+
+In this section, we will create a simple spidering program that will go through Twitter accounts and build a database of them. Note: Be very careful when running this program. You do not want to pull too much data or run the program for too long and end up having your Twitter access shut off.
+One of the problems of any kind of spidering program is that it needs to be able to be stopped and restarted many times and you do not want to lose the data that you have retrieved so far. You don't want to always restart your data retrieval at the very beginning so we want to store data as we retrieve it so our program can start back up and pick up where it left off.
+We will start by retrieving one person's Twitter friends and their statuses, looping through the list of friends, and adding each of the friends to a database to be retrieved in the future. After we process one person's Twitter friends, we check in our database and retrieve one of the friends of the friend. We do this over and over, picking an "unvisited" person, retrieving their friend list, and adding friends we have not seen to our list for a future visit.
+We also track how many times we have seen a particular friend in the database to get some sense of their "popularity".
+By storing our list of known accounts and whether we have retrieved the account or not, and how popular the account is in a database on the disk of the computer, we can stop and restart our program as many times as we like.
+This program is a bit complex. It is based on the code from the exercise earlier in the book that uses the Twitter API.
+Here is the source code for our Twitter spidering application:
+```Python
+from urllib.request import urlopen
+import urllib.error
+import twurl
+import json
+import sqlite3
+import ssl
+TWITTER_URL = 'https://api.twitter.com/1.1/friends/list.json'
+conn = sqlite3.connect('spider.sqlite')
+cur = conn.cursor()
+cur.execute('''
+            CREATE TABLE IF NOT EXISTS Twitter
+            (name TEXT, retrieved INTEGER, friends INTEGER)''')
+# Ignore SSL certificate errors
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE
+while True:
+    acct = input('Enter a Twitter account, or quit: ')
+    if (acct == 'quit'): break
+    if (len(acct) < 1):
+        cur.execute('SELECT name FROM Twitter WHERE retrieved = 0 LIMIT 1')
+        try:
+            acct = cur.fetchone()[0]
+        except:
+            print('No unretrieved Twitter accounts found')
+            continue
+    url = twurl.augment(TWITTER_URL, {'screen_name': acct, 'count': '5'})
+    print('Retrieving', url)
+    connection = urlopen(url, context=ctx)
+    data = connection.read().decode()
+    headers = dict(connection.getheaders())
+    print('Remaining', headers['x-rate-limit-remaining'])
+    js = json.loads(data)
+    # Debugging
+    # print json.dumps(js, indent=4)
+    cur.execute('UPDATE Twitter SET retrieved=1 WHERE name = ?', (acct, ))
+    countnew = 0
+    countold = 0
+    for u in js['users']:
+        friend = u['screen_name']
+        print(friend)
+        cur.execute('SELECT friends FROM Twitter WHERE name = ? LIMIT 1',
+                    (friend, ))
+        try:
+            count = cur.fetchone()[0]
+            cur.execute('UPDATE Twitter SET friends = ? WHERE name = ?',
+                        (count+1, friend))
+            countold = countold + 1
+        except:
+            cur.execute('''INSERT INTO Twitter (name, retrieved, friends)
+                        VALUES (?, 0, 1)''', (friend, ))
+            countnew = countnew + 1
+    print('New accounts=', countnew, ' revisited=', countold)
+    conn.commit()
+cur.close() 
+```
