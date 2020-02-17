@@ -31,3 +31,4 @@ mysock.close()
 
 ```
 
+First the program makes a connection to port 80 on the server www.py4e.com. Since our program is playing the role of the "web browser", the HTTP protocol says we must send the GET command followed by a blank line.
