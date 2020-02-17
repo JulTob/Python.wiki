@@ -3,3 +3,50 @@ We now have the ability to exchange data between applications using HyperText Tr
 The next step is to begin to define and document "contracts" between applications using these techniques. The general name for these application-to-application contracts is Application Program Interfaces or APIs. When we use an API, generally one program makes a set of services available for use by other applications and publishes the APIs (i.e., the "rules") that must be followed to access the services provided by the program.
 When we begin to build our programs where the functionality of our program includes access to services provided by other programs, we call the approach a Service-Oriented Architecture or SOA. A SOA approach is one where our overall application makes use of the services of other applications. A non-SOA approach is where the application is a single standalone application which contains all of the code necessary to implement the application.
 We see many examples of SOA when we use the web. We can go to a single web site and book air travel, hotels, and automobiles all from a single site. The data for hotels is not stored on the airline computers. Instead, the airline computers contact the services on the hotel computers and retrieve the hotel data and present it to the user. When the user agrees to make a hotel reservation using the airline site, the airline site uses another web service on the hotel systems to actually make the reservation. And when it comes time to charge your credit card for the whole transaction, still other computers become involved in the process.
+
+Service Oriented Architecture
+A Service-Oriented Architecture has many advantages including: (1) we always maintain only one copy of data (this is particularly important for things like hotel reservations where we do not want to over-commit) and (2) the owners of the data can set the rules about the use of their data. With these advantages, an SOA system must be carefully designed to have good performance and meet the user's needs.
+When an application makes a set of services in its API available over the web, we call these web services.
+
+Google geocoding web service
+
+Google has an excellent web service that allows us to make use of their large database of geographic information. We can submit a geographical search string like "Ann Arbor, MI" to their geocoding API and have Google return its best guess as to where on a map we might find our search string and tell us about the landmarks nearby.
+The geocoding service is free but rate limited so you cannot make unlimited use of the API in a commercial application. But if you have some survey data where an end user has entered a location in a free-format input box, you can use this API to clean up your data quite nicely.
+When you are using a free API like Google's geocoding API, you need to be respectful in your use of these resources. If too many people abuse the service, Google might drop or significantly curtail its free service.
+You can read the online documentation for this service, but it is quite simple and you can even test it using a browser by typing the following URL into your browser:
+http://maps.googleapis.com/maps/api/geocode/json?address=Ann+Arbor%2C+MI
+Make sure to unwrap the URL and remove any spaces from the URL before pasting it into your browser.
+The following is a simple application to prompt the user for a search string, call the Google geocoding API, and extract information from the returned JSON.
+
+```Python
+
+import urllib.request, urllib.parse, urllib.error
+import json
+# Note that Google is increasingly requiring keys
+# for this API
+serviceurl = 'http://maps.googleapis.com/maps/api/geocode/json?'
+while True:
+    address = input('Enter location: ')
+    if len(address) < 1: break
+    url = serviceurl + urllib.parse.urlencode(
+        {'address': address})
+    print('Retrieving', url)
+    uh = urllib.request.urlopen(url)
+    data = uh.read().decode()
+    print('Retrieved', len(data), 'characters')
+    try:
+        js = json.loads(data)
+    except:
+        js = None
+    if not js or 'status' not in js or js['status'] != 'OK':
+        print('==== Failure To Retrieve ====')
+        print(data)
+        continue
+    print(json.dumps(js, indent=4))
+    lat = js["results"][0]["geometry"]["location"]["lat"]
+    lng = js["results"][0]["geometry"]["location"]["lng"]
+    print('lat', lat, 'lng', lng)
+    location = js['results'][0]['formatted_address']
+    print(location)
+
+```
