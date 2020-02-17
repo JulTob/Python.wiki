@@ -46,3 +46,15 @@ cur.execute('DELETE FROM Tracks WHERE plays < 100')
 cur.close() 
 
 ```
+First we INSERT two rows into our table and use commit() to force the data to be written to the database file.
+
+
+Rows in a Table
+Then we use the SELECT command to retrieve the rows we just inserted from the table. On the SELECT command, we indicate which columns we would like (title, plays) and indicate which table we want to retrieve the data from. After we execute the SELECT statement, the cursor is something we can loop through in a for statement. For efficiency, the cursor does not read all of the data from the database when we execute the SELECT statement. Instead, the data is read on demand as we loop through the rows in the for statement.
+The output of the program is as follows:
+
+```
+Tracks:
+('Thunderstruck', 20)
+('My Way', 15) 
+```
