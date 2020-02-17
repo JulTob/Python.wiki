@@ -154,3 +154,190 @@ fhand = urllib.request.urlopen('http://data.pr4e.org/romeo.txt')
 for line in fhand:
     print(line.decode().strip()) 
 ```
+Once the web page has been opened with urllib.urlopen, we can treat it like a file and read through it using a for loop.
+When the program runs, we only see the output of the contents of the file. The headers are still sent, but the urllib code consumes the headers and only returns the data to us.
+```
+But soft what light through yonder window breaks
+It is the east and Juliet is the sun
+Arise fair sun and kill the envious moon
+Who is already sick and pale with grief 
+```
+
+As an example, we can write a program to retrieve the data for romeo.txt and compute the frequency of each word in the file as follows:
+
+```Python
+
+import urllib.request, urllib.parse, urllib.error
+fhand = urllib.request.urlopen('http://data.pr4e.org/romeo.txt')
+counts = dict()
+for line in fhand:
+    words = line.decode().split()
+    for word in words:
+        counts[word] = counts.get(word, 0) + 1
+print(counts) 
+```
+
+Again, once we have opened the web page, we can read it like a local file.
+Parsing HTML and scraping the web
+
+One of the common uses of the urllib capability in Python is to scrape the web. Web scraping is when we write a program that pretends to be a web browser and retrieves pages, then examines the data in those pages looking for patterns.
+As an example, a search engine such as Google will look at the source of one web page and extract the links to other pages and retrieve those pages, extracting links, and so on. Using this technique, Google spiders its way through nearly all of the pages on the web.
+Google also uses the frequency of links from pages it finds to a particular page as one measure of how "important" a page is and how high the page should appear in its search results.
+Parsing HTML using regular expressions
+
+One simple way to parse HTML is to use regular expressions to repeatedly search for and extract substrings that match a particular pattern.
+Here is a simple web page:
+```Html
+
+<h1>The First Page</h1>
+<p>
+If you like, you can switch to the
+<a href="http://www.dr-chuck.com/page2.htm">
+Second Page</a>.
+</p> 
+```
+
+
+We can construct a well-formed regular expression to match and extract the link values from the above text as follows:
+
+```
+href="http://.+?" 
+```
+
+Our regular expression looks for strings that start with "href="http://", followed by one or more characters (".+?"), followed by another double quote. The question mark added to the ".+?" indicates that the match is to be done in a "non-greedy" fashion instead of a "greedy" fashion. A non-greedy match tries to find the smallest possible matching string and a greedy match tries to find the largest possible matching string.
+We add parentheses to our regular expression to indicate which part of our matched string we would like to extract, and produce the following program:
+
+```Python
+# Search for lines that start with From and have an at sign
+import urllib.request, urllib.parse, urllib.error
+import re
+url = input('Enter - ')
+html = urllib.request.urlopen(url).read()
+links = re.findall(b'href="(http://.*?)"', html)
+for link in links:
+    print(link.decode()) 
+```
+
+The findall regular expression method will give us a list of all of the strings that match our regular expression, returning only the link text between the double quotes.
+When we run the program, we get the following output:
+
+
+```
+
+python urlregex.py
+Enter - http://www.dr-chuck.com/page1.htm
+http://www.dr-chuck.com/page2.htm
+```
+```
+python urlregex.py
+Enter - http://www.py4e.com/book.htm
+http://www.greenteapress.com/thinkpython/thinkpython.html
+http://allendowney.com/
+http://www.py4e.com/code
+http://www.lib.umich.edu/espresso-book-machine
+http://www.py4e.com/py4inf-slides.zip 
+```
+Regular expressions work very nicely when your HTML is well formatted and predictable. But since there are a lot of "broken" HTML pages out there, a solution only using regular expressions might either miss some valid links or end up with bad data.
+This can be solved by using a robust HTML parsing library.
+Parsing HTML using BeautifulSoup
+
+There are a number of Python libraries which can help you parse HTML and extract data from the pages. Each of the libraries has its strengths and weaknesses and you can pick one based on your needs.
+As an example, we will simply parse some HTML input and extract links using the BeautifulSoup library. You can download and install the BeautifulSoup code from:
+http://www.crummy.com/software/
+You can download and "install" BeautifulSoup or you can simply place the BeautifulSoup.py file in the same folder as your application.
+Even though HTML looks like XML1i and some pages are carefully constructed to be XML, most HTML is generally broken in ways that cause an XML parser to reject the entire page of HTML as improperly formed. BeautifulSoup tolerates highly flawed HTML and still lets you easily extract the data you need.
+We will use urllib to read the page and then use BeautifulSoup to extract the href attributes from the anchor (a) tags.
+
+```Python
+
+# To run this, you can install BeautifulSoup
+# https://pypi.python.org/pypi/beautifulsoup4
+# Or download the file
+# http://www.py4e.com/code3/bs4.zip
+# and unzip it in the same directory as this file
+import urllib.request, urllib.parse, urllib.error
+from bs4 import BeautifulSoup
+import ssl
+# Ignore SSL certificate errors
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE
+url = input('Enter - ')
+html = urllib.request.urlopen(url, context=ctx).read()
+soup = BeautifulSoup(html, 'html.parser')
+# Retrieve all of the anchor tags
+tags = soup('a')
+for tag in tags:
+    print(tag.get('href', None))
+
+```
+The program prompts for a web address, then opens the web page, reads the data and passes the data to the BeautifulSoup parser, and then retrieves all of the anchor tags and prints out the href attribute for each tag.
+When the program runs it looks as follows:
+
+
+```
+
+python urllinks.py
+Enter - http://www.dr-chuck.com/page1.htm
+http://www.dr-chuck.com/page2.htm
+python urllinks.py
+Enter - http://www.py4e.com/book.htm
+http://www.greenteapress.com/thinkpython/thinkpython.html
+http://allendowney.com/
+http://www.si502.com/
+http://www.lib.umich.edu/espresso-book-machine
+http://www.py4e.com/code
+http://www.py4e.com/
+
+```
+
+You can use BeautifulSoup to pull out various parts of each tag as follows:
+
+
+```Python
+
+# To run this, you can install BeautifulSoup
+# https://pypi.python.org/pypi/beautifulsoup4
+# Or download the file
+# http://www.py4e.com/code3/bs4.zip
+# and unzip it in the same directory as this file
+from urllib.request import urlopen
+from bs4 import BeautifulSoup
+import ssl
+# Ignore SSL certificate errors
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE
+url = input('Enter - ')
+html = urlopen(url, context=ctx).read()
+# html.parser is the HTML parser included in the standard Python 3 library.
+# information on other HTML parsers is here:
+# http://www.crummy.com/software/BeautifulSoup/bs4/doc/#installing-a-parser
+soup = BeautifulSoup(html, "html.parser")
+# Retrieve all of the anchor tags
+tags = soup('a')
+for tag in tags:
+    # Look at the parts of a tag
+    print('TAG:', tag)
+    print('URL:', tag.get('href', None))
+    print('Contents:', tag.contents[0])
+    print('Attrs:', tag.attrs)
+
+```
+
+These examples only begin to show the power of BeautifulSoup when it comes to parsing HTML.
+Reading binary files using urllib
+
+Sometimes you want to retrieve a non-text (or binary) file such as an image or video file. The data in these files is generally not useful to print out, but you can easily make a copy of a URL to a local file on your hard disk using urllib.
+The pattern is to open the URL and use read to download the entire contents of the document into a string variable (img) then write that information to a local file as follows:
+
+```Python
+
+import urllib.request, urllib.parse, urllib.error
+img = urllib.request.urlopen('http://data.pr4e.org/cover3.jpg').read()
+fhand = open('cover3.jpg', 'wb')
+fhand.write(img)
+fhand.close() 
+```
+This program reads all of the data in at once across the network and stores it in the variable img in the main memory of your computer, then opens the file cover.jpg and writes the data out to your disk. This will work if the size of the file is less than the size of the memory of your computer.
+However if this is a large audio or video file, this program may crash or at least run extremely slowly when your computer runs out of memory. In order to avoid running out of memory, we retrieve the data in blocks (or buffers) and then write each block to your disk before retrieving the next block. This way the program can read any size file without using up all of the memory you have in your computer.
