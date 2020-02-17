@@ -149,3 +149,174 @@ while True:
     conn.commit()
 cur.close() 
 ```
+Our database is stored in the file spider.sqlite3 and it has one table named Twitter. Each row in the Twitter table has a column for the account name, whether we have retrieved the friends of this account, and how many times this account has been "friended".
+In the main loop of the program, we prompt the user for a Twitter account name or "quit" to exit the program. If the user enters a Twitter account, we retrieve the list of friends and statuses for that user and add each friend to the database if not already in the database. If the friend is already in the list, we add 1 to the friends field in the row in the database.
+If the user presses enter, we look in the database for the next Twitter account that we have not yet retrieved, retrieve the friends and statuses for that account, add them to the database or update them, and increase their friends count.
+Once we retrieve the list of friends and statuses, we loop through all of the user items in the returned JSON and retrieve the screen_name for each user. Then we use the SELECT statement to see if we already have stored this particular screen_name in the database and retrieve the friend count (friends) if the record exists.
+
+```Python
+countnew = 0
+countold = 0
+for u in js['users'] :
+    friend = u['screen_name']
+    print(friend)
+    cur.execute('SELECT friends FROM Twitter WHERE name = ? LIMIT 1',
+        (friend, ) )
+    try:
+        count = cur.fetchone()[0]
+        cur.execute('UPDATE Twitter SET friends = ? WHERE name = ?',
+            (count+1, friend) )
+        countold = countold + 1
+    except:
+        cur.execute('''INSERT INTO Twitter (name, retrieved, friends)
+            VALUES ( ?, 0, 1 )''', ( friend, ) )
+        countnew = countnew + 1
+print('New accounts=',countnew,' revisited=',countold)
+conn.commit() 
+```
+Once the cursor executes the SELECT statement, we must retrieve the rows. We could do this with a for statement, but since we are only retrieving one row (LIMIT 1), we can use the fetchone() method to fetch the first (and only) row that is the result of the SELECT operation. Since fetchone() returns the row as a tuple (even though there is only one field), we take the first value from the tuple using to get the current friend count into the variable count.
+If this retrieval is successful, we use the SQL UPDATE statement with a WHERE clause to add 1 to the friends column for the row that matches the friend's account. Notice that there are two placeholders (i.e., question marks) in the SQL, and the second parameter to the execute() is a two-element tuple that holds the values to be substituted into the SQL in place of the question marks.
+If the code in the try block fails, it is probably because no record matched the WHERE name = ? clause on the SELECT statement. So in the except block, we use the SQL INSERT statement to add the friend's screen_name to the table with an indication that we have not yet retrieved the screen_name and set the friend count to zero.
+So the first time the program runs and we enter a Twitter account, the program runs as follows:
+Since this is the first time we have run the program, the database is empty and we create the database in the file spider.sqlite3 and add a table named Twitter to the database. Then we retrieve some friends and add them all to the database since the database is empty.
+At this point, we might want to write a simple database dumper to take a look at what is in our spider.sqlite3 file:
+
+```Python
+import sqlite3
+conn = sqlite3.connect('spider.sqlite')
+cur = conn.cursor()
+cur.execute('SELECT * FROM Twitter')
+count = 0
+for row in cur:
+    print(row)
+    count = count + 1
+print(count, 'rows.')
+cur.close() 
+```
+This program simply opens the database and selects all of the columns of all of the rows in the table Twitter, then loops through the rows and prints out each row.
+If we run this program after the first execution of our Twitter spider above, its output will be as follows:
+
+We see one row for each screen_name, that we have not retrieved the data for that screen_name, and everyone in the database has one friend.
+Now our database reflects the retrieval of the friends of our first Twitter account (drchuck). We can run the program again and tell it to retrieve the friends of the next "unprocessed" account by simply pressing enter instead of a Twitter account as follows:
+
+
+Basic data modeling
+
+The real power of a relational database is when we create multiple tables and make links between those tables. The act of deciding how to break up your application data into multiple tables and establishing the relationships between the tables is called data modeling. The design document that shows the tables and their relationships is called a data model.
+Data modeling is a relatively sophisticated skill and we will only introduce the most basic concepts of relational data modeling in this section. For more detail on data modeling you can start with:
+http://en.wikipedia.org/wiki/Relational_model
+Let's say for our Twitter spider application, instead of just counting a person's friends, we wanted to keep a list of all of the incoming relationships so we could find a list of everyone who is following a particular account.
+Since everyone will potentially have many accounts that follow them, we cannot simply add a single column to our Twitter table. So we create a new table that keeps track of pairs of friends. The following is a simple way of making such a table:
+CREATE TABLE Pals (from_friend TEXT, to_friend TEXT)
+Each time we encounter a person who drchuck is following, we would insert a row of the form:
+INSERT INTO Pals (from_friend,to_friend) VALUES ('drchuck', 'lhawthorn')
+As we are processing the 20 friends from the drchuck Twitter feed, we will insert 20 records with "drchuck" as the first parameter so we will end up duplicating the string many times in the database.
+This duplication of string data violates one of the best practices for database normalization which basically states that we should never put the same string data in the database more than once. If we need the data more than once, we create a numeric key for the data and reference the actual data using this key.
+In practical terms, a string takes up a lot more space than an integer on the disk and in the memory of our computer, and takes more processor time to compare and sort. If we only have a few hundred entries, the storage and processor time hardly matters. But if we have a million people in our database and a possibility of 100 million friend links, it is important to be able to scan data as quickly as possible.
+We will store our Twitter accounts in a table named People instead of the Twitter table used in the previous example. The People table has an additional column to store the numeric key associated with the row for this Twitter user. SQLite has a feature that automatically adds the key value for any row we insert into a table using a special type of data column (INTEGER PRIMARY KEY).
+We can create the People table with this additional id column as follows:
+CREATE TABLE People
+    (id INTEGER PRIMARY KEY, name TEXT UNIQUE, retrieved INTEGER)
+Notice that we are no longer maintaining a friend count in each row of the People table. When we select INTEGER PRIMARY KEY as the type of our id column, we are indicating that we would like SQLite to manage this column and assign a unique numeric key to each row we insert automatically. We also add the keyword UNIQUE to indicate that we will not allow SQLite to insert two rows with the same value for name.
+Now instead of creating the table Pals above, we create a table called Follows with two integer columns from_id and to_id and a constraint on the table that the combination of from_id and to_id must be unique in this table (i.e., we cannot insert duplicate rows) in our database.
+CREATE TABLE Follows
+    (from_id INTEGER, to_id INTEGER, UNIQUE(from_id, to_id) )
+When we add UNIQUE clauses to our tables, we are communicating a set of rules that we are asking the database to enforce when we attempt to insert records. We are creating these rules as a convenience in our programs, as we will see in a moment. The rules both keep us from making mistakes and make it simpler to write some of our code.
+In essence, in creating this Follows table, we are modelling a "relationship" where one person "follows" someone else and representing it with a pair of numbers indicating that (a) the people are connected and (b) the direction of the relationship.
+Relationships Between Tables
+Relationships Between Tables
+Programming with multiple tables
+
+We will now redo the Twitter spider program using two tables, the primary keys, and the key references as described above. Here is the code for the new version of the program:
+
+```Python
+
+import urllib.request, urllib.parse, urllib.error
+import twurl
+import json
+import sqlite3
+import ssl
+TWITTER_URL = 'https://api.twitter.com/1.1/friends/list.json'
+conn = sqlite3.connect('friends.sqlite')
+cur = conn.cursor()
+cur.execute('''CREATE TABLE IF NOT EXISTS People
+            (id INTEGER PRIMARY KEY, name TEXT UNIQUE, retrieved INTEGER)''')
+cur.execute('''CREATE TABLE IF NOT EXISTS Follows
+            (from_id INTEGER, to_id INTEGER, UNIQUE(from_id, to_id))''')
+# Ignore SSL certificate errors
+ctx = ssl.create_default_context()
+ctx.check_hostname = False
+ctx.verify_mode = ssl.CERT_NONE
+while True:
+    acct = input('Enter a Twitter account, or quit: ')
+    if (acct == 'quit'): break
+    if (len(acct) < 1):
+        cur.execute('SELECT id, name FROM People WHERE retrieved = 0 LIMIT 1')
+        try:
+            (id, acct) = cur.fetchone()
+        except:
+            print('No unretrieved Twitter accounts found')
+            continue
+    else:
+        cur.execute('SELECT id FROM People WHERE name = ? LIMIT 1',
+                    (acct, ))
+        try:
+            id = cur.fetchone()[0]
+        except:
+            cur.execute('''INSERT OR IGNORE INTO People
+                        (name, retrieved) VALUES (?, 0)''', (acct, ))
+            conn.commit()
+            if cur.rowcount != 1:
+                print('Error inserting account:', acct)
+                continue
+            id = cur.lastrowid
+    url = twurl.augment(TWITTER_URL, {'screen_name': acct, 'count': '100'})
+    print('Retrieving account', acct)
+    try:
+        connection = urllib.request.urlopen(url, context=ctx)
+    except Exception as err:
+        print('Failed to Retrieve', err)
+        break
+    data = connection.read().decode()
+    headers = dict(connection.getheaders())
+    print('Remaining', headers['x-rate-limit-remaining'])
+    try:
+        js = json.loads(data)
+    except:
+        print('Unable to parse json')
+        print(data)
+        break
+    # Debugging
+    # print(json.dumps(js, indent=4))
+    if 'users' not in js:
+        print('Incorrect JSON received')
+        print(json.dumps(js, indent=4))
+        continue
+    cur.execute('UPDATE People SET retrieved=1 WHERE name = ?', (acct, ))
+    countnew = 0
+    countold = 0
+    for u in js['users']:
+        friend = u['screen_name']
+        print(friend)
+        cur.execute('SELECT id FROM People WHERE name = ? LIMIT 1',
+                    (friend, ))
+        try:
+            friend_id = cur.fetchone()[0]
+            countold = countold + 1
+        except:
+            cur.execute('''INSERT OR IGNORE INTO People (name, retrieved)
+                        VALUES (?, 0)''', (friend, ))
+            conn.commit()
+            if cur.rowcount != 1:
+                print('Error inserting account:', friend)
+                continue
+            friend_id = cur.lastrowid
+            countnew = countnew + 1
+        cur.execute('''INSERT OR IGNORE INTO Follows (from_id, to_id)
+                    VALUES (?, ?)''', (id, friend_id))
+    print('New accounts=', countnew, ' revisited=', countold)
+    print('Remaining', headers['x-rate-limit-remaining'])
+    conn.commit()
+cur.close()
+
+```
