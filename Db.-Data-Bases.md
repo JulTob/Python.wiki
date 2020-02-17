@@ -320,3 +320,169 @@ while True:
 cur.close()
 
 ```
+
+Constraints in database tables
+
+As we design our table structures, we can tell the database system that we would like it to enforce a few rules on us. These rules help us from making mistakes and introducing incorrect data into out tables. When we create our tables:
+cur.execute('''CREATE TABLE IF NOT EXISTS People
+    (id INTEGER PRIMARY KEY, name TEXT UNIQUE, retrieved INTEGER)''')
+cur.execute('''CREATE TABLE IF NOT EXISTS Follows
+    (from_id INTEGER, to_id INTEGER, UNIQUE(from_id, to_id))''')
+We indicate that the name column in the People table must be UNIQUE. We also indicate that the combination of the two numbers in each row of the Follows table must be unique. These constraints keep us from making mistakes such as adding the same relationship more than once.
+We can take advantage of these constraints in the following code:
+cur.execute('''INSERT OR IGNORE INTO People (name, retrieved)
+    VALUES ( ?, 0)''', ( friend, ) )
+We add the OR IGNORE clause to our INSERT statement to indicate that if this particular INSERT would cause a violation of the "name must be unique" rule, the database system is allowed to ignore the INSERT. We are using the database constraint as a safety net to make sure we don't inadvertently do something incorrect.
+Similarly, the following code ensures that we don't add the exact same Follows relationship twice.
+cur.execute('''INSERT OR IGNORE INTO Follows
+    (from_id, to_id) VALUES (?, ?)''', (id, friend_id) )
+Again, we simply tell the database to ignore our attempted INSERT if it would violate the uniqueness constraint that we specified for the Follows rows.
+Retrieve and/or insert a record
+
+When we prompt the user for a Twitter account, if the account exists, we must look up its id value. If the account does not yet exist in the People table, we must insert the record and get the id value from the inserted row.
+This is a very common pattern and is done twice in the program above. This code shows how we look up the id for a friend's account when we have extracted a screen_name from a user node in the retrieved Twitter JSON.
+Since over time it will be increasingly likely that the account will already be in the database, we first check to see if the People record exists using a SELECT statement.
+If all goes well2 inside the try section, we retrieve the record using fetchone() and then retrieve the first (and only) element of the returned tuple and store it in friend_id.
+If the SELECT fails, the fetchone()[0] code will fail and control will transfer into the except section.
+    friend = u['screen_name']
+    cur.execute('SELECT id FROM People WHERE name = ? LIMIT 1',
+        (friend, ) )
+    try:
+        friend_id = cur.fetchone()[0]
+        countold = countold + 1
+    except:
+        cur.execute('''INSERT OR IGNORE INTO People (name, retrieved)
+            VALUES ( ?, 0)''', ( friend, ) )
+        conn.commit()
+        if cur.rowcount != 1 :
+            print('Error inserting account:',friend)
+            continue
+        friend_id = cur.lastrowid
+        countnew = countnew + 1
+If we end up in the except code, it simply means that the row was not found, so we must insert the row. We use INSERT OR IGNORE just to avoid errors and then call commit() to force the database to really be updated. After the write is done, we can check the cur.rowcount to see how many rows were affected. Since we are attempting to insert a single row, if the number of affected rows is something other than 1, it is an error.
+If the INSERT is successful, we can look at cur.lastrowid to find out what value the database assigned to the id column in our newly created row.
+Storing the friend relationship
+
+Once we know the key value for both the Twitter user and the friend in the JSON, it is a simple matter to insert the two numbers into the Follows table with the following code:
+cur.execute('INSERT OR IGNORE INTO Follows (from_id, to_id) VALUES (?, ?)',
+    (id, friend_id) )
+Notice that we let the database take care of keeping us from "double-inserting" a relationship by creating the table with a uniqueness constraint and then adding OR IGNORE to our INSERT statement.
+Here is a sample execution of this program:
+Enter a Twitter account, or quit:
+No unretrieved Twitter accounts found
+Enter a Twitter account, or quit: drchuck
+Retrieving http://api.twitter.com/1.1/friends ...
+New accounts= 20  revisited= 0
+Enter a Twitter account, or quit:
+Retrieving http://api.twitter.com/1.1/friends ...
+New accounts= 17  revisited= 3
+Enter a Twitter account, or quit:
+Retrieving http://api.twitter.com/1.1/friends ...
+New accounts= 17  revisited= 3
+Enter a Twitter account, or quit: quit
+We started with the drchuck account and then let the program automatically pick the next two accounts to retrieve and add to our database.
+The following is the first few rows in the People and Follows tables after this run is completed:
+People:
+(1, 'drchuck', 1)
+(2, 'opencontent', 1)
+(3, 'lhawthorn', 1)
+(4, 'steve_coppin', 0)
+(5, 'davidkocher', 0)
+55 rows.
+Follows:
+(1, 2)
+(1, 3)
+(1, 4)
+(1, 5)
+(1, 6)
+60 rows.
+You can see the id, name, and visited fields in the People table and you see the numbers of both ends of the relationship in the Follows table. In the People table, we can see that the first three people have been visited and their data has been retrieved. The data in the Follows table indicates that drchuck (user 1) is a friend to all of the people shown in the first five rows. This makes sense because the first data we retrieved and stored was the Twitter friends of drchuck. If you were to print more rows from the Follows table, you would see the friends of users 2 and 3 as well.
+
+Three kinds of keys
+
+Now that we have started building a data model putting our data into multiple linked tables and linking the rows in those tables using keys, we need to look at some terminology around keys. There are generally three kinds of keys used in a database model.
+A logical key is a key that the "real world" might use to look up a row. In our example data model, the name field is a logical key. It is the screen name for the user and we indeed look up a user's row several times in the program using the name field. You will often find that it makes sense to add a UNIQUE constraint to a logical key. Since the logical key is how we look up a row from the outside world, it makes little sense to allow multiple rows with the same value in the table.
+A primary key is usually a number that is assigned automatically by the database. It generally has no meaning outside the program and is only used to link rows from different tables together. When we want to look up a row in a table, usually searching for the row using the primary key is the fastest way to find the row. Since primary keys are integer numbers, they take up very little storage and can be compared or sorted very quickly. In our data model, the id field is an example of a primary key.
+A foreign key is usually a number that points to the primary key of an associated row in a different table. An example of a foreign key in our data model is the from_id.
+We are using a naming convention of always calling the primary key field name id and appending the suffix _id to any field name that is a foreign key.
+Using JOIN to retrieve data
+
+Now that we have followed the rules of database normalization and have data separated into two tables, linked together using primary and foreign keys, we need to be able to build a SELECT that reassembles the data across the tables.
+SQL uses the JOIN clause to reconnect these tables. In the JOIN clause you specify the fields that are used to reconnect the rows between the tables.
+The following is an example of a SELECT with a JOIN clause:
+SELECT * FROM Follows JOIN People
+    ON Follows.from_id = People.id WHERE People.id = 1
+The JOIN clause indicates that the fields we are selecting cross both the Follows and People tables. The ON clause indicates how the two tables are to be joined: Take the rows from Follows and append the row from People where the field from_id in Follows is the same the id value in the People table.
+Connecting Tables Using JOIN
+Connecting Tables Using JOIN
+The result of the JOIN is to create extra-long "metarows" which have both the fields from People and the matching fields from Follows. Where there is more than one match between the id field from People and the from_id from People, then JOIN creates a metarow for each of the matching pairs of rows, duplicating data as needed.
+The following code demonstrates the data that we will have in the database after the multi-table Twitter spider program (above) has been run several times.
+
+```Python
+
+import sqlite3
+conn = sqlite3.connect('friends.sqlite')
+cur = conn.cursor()
+cur.execute('SELECT * FROM People')
+count = 0
+print('People:')
+for row in cur:
+    if count < 5: print(row)
+    count = count + 1
+print(count, 'rows.')
+cur.execute('SELECT * FROM Follows')
+count = 0
+print('Follows:')
+for row in cur:
+    if count < 5: print(row)
+    count = count + 1
+print(count, 'rows.')
+cur.execute('''SELECT * FROM Follows JOIN People
+            ON Follows.to_id = People.id
+            WHERE Follows.from_id = 2''')
+count = 0
+print('Connections for id=2:')
+for row in cur:
+    if count < 5: print(row)
+    count = count + 1
+print(count, 'rows.')
+cur.close()
+
+```
+
+You see the columns from the People and Follows tables and the last set of rows is the result of the SELECT with the JOIN clause.
+In the last select, we are looking for accounts that are friends of "opencontent" (i.e., People.id=2).
+In each of the "metarows" in the last select, the first two columns are from the Follows table followed by columns three through five from the People table. You can also see that the second column (Follows.to_id) matches the third column (People.id) in each of the joined-up "metarows".
+Summary
+
+This chapter has covered a lot of ground to give you an overview of the basics of using a database in Python. It is more complicated to write the code to use a database to store data than Python dictionaries or flat files so there is little reason to use a database unless your application truly needs the capabilities of a database. The situations where a database can be quite useful are: (1) when your application needs to make small many random updates within a large data set, (2) when your data is so large it cannot fit in a dictionary and you need to look up information repeatedly, or (3) when you have a long-running process that you want to be able to stop and restart and retain the data from one run to the next.
+You can build a simple database with a single table to suit many application needs, but most problems will require several tables and links/relationships between rows in different tables. When you start making links between tables, it is important to do some thoughtful design and follow the rules of database normalization to make the best use of the database's capabilities. Since the primary motivation for using a database is that you have a large amount of data to deal with, it is important to model your data efficiently so your programs run as fast as possible.
+Debugging
+
+One common pattern when you are developing a Python program to connect to an SQLite database will be to run a Python program and check the results using the Database Browser for SQLite. The browser allows you to quickly check to see if your program is working properly.
+You must be careful because SQLite takes care to keep two programs from changing the same data at the same time. For example, if you open a database in the browser and make a change to the database and have not yet pressed the "save" button in the browser, the browser "locks" the database file and keeps any other program from accessing the file. In particular, your Python program will not be able to access the file if it is locked.
+So a solution is to make sure to either close the database browser or use the File menu to close the database in the browser before you attempt to access the database from Python to avoid the problem of your Python code failing because the database is locked.
+Glossary
+
+attribute
+One of the values within a tuple. More commonly called a "column" or "field".
+constraint
+When we tell the database to enforce a rule on a field or a row in a table. A common constraint is to insist that there can be no duplicate values in a particular field (i.e., all the values must be unique).
+cursor
+A cursor allows you to execute SQL commands in a database and retrieve data from the database. A cursor is similar to a socket or file handle for network connections and files, respectively.
+database browser
+A piece of software that allows you to directly connect to a database and manipulate the database directly without writing a program.
+foreign key
+A numeric key that points to the primary key of a row in another table. Foreign keys establish relationships between rows stored in different tables.
+index
+Additional data that the database software maintains as rows and inserts into a table to make lookups very fast.
+logical key
+A key that the "outside world" uses to look up a particular row. For example in a table of user accounts, a person's email address might be a good candidate as the logical key for the user's data.
+normalization
+Designing a data model so that no data is replicated. We store each item of data at one place in the database and reference it elsewhere using a foreign key.
+primary key
+A numeric key assigned to each row that is used to refer to one row in a table from another table. Often the database is configured to automatically assign primary keys as rows are inserted.
+relation
+An area within a database that contains tuples and attributes. More typically called a "table".
+tuple
+A single entry in a database table that is a set of attributes. More typically called "row".
