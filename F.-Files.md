@@ -37,6 +37,19 @@ open("filename.txt", "wb")
 
 Puedes utilizar el signo + con cada uno de los modos de arriba para darles acceso adicional a archivos. Por ejemplo, r+ abre el archivo tanto para lectura como para escritura.
 
+# 🐢 Close
+
+Una vez que un archivo haya sido abierto y utilizado, deberías cerrarlo.
+Esto se logra con el método close de un objeto archivo.
+
+```Python 
+
+file = open("filename.txt", "w")
+# do stuff to the file
+file.close()
+
+```
+
 # ✍🏼 Write
 ```python
 file = open("ToDo.txt","w")
