@@ -7,11 +7,36 @@
 🐍 If the file does not exist, open will fail.
 
 ```python
+MyF = open(“filename.txt”)
+```
+
+Puedes especificar el modo utilizado para abrir un archivo al pasar un segundo argumento a la función open.
+Enviar "r" significa modo de lectura, el cual es el predeterminado. 
+Enviar "w" significa modo de escritura, para reescribir los contenidos de un archivo.
+Enviar "a" significa modo de anexo, para agregar nuevo contenido al final de un archivo.
+
+Agregar "b" a un modo lo abre en modo binario, que es utilizado para archivos que no son texto (tales como archivos de imagen o sonido).
+
+```python 
+
+# write mode
+open("filename.txt", "w")
+
+# read mode
+open("filename.txt", "r")
+open("filename.txt")
+
+# binary write mode
+open("filename.txt", "wb")
+
 ### Modes
 # w  Write mode, overwritten
 # r  Read 
 # a  Append
 ```
+
+Puedes utilizar el signo + con cada uno de los modos de arriba para darles acceso adicional a archivos. Por ejemplo, r+ abre el archivo tanto para lectura como para escritura.
+
 # ✍🏼 Write
 ```python
 file = open("ToDo.txt","w")
