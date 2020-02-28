@@ -1,3 +1,12 @@
+# Time control
+```python
+import time
+
+time.sleep(3)
+```
+
+# Timing
+
 ```python
 # The "timeit" module lets you measure the execution
 # time of small bits of Python code
