@@ -18,6 +18,11 @@ num = random.uniform(3,7)   # uniform 3..7
 bell = random.normalvariate(3,1) 
    # Random number from normal distribution giving mean and stnd dev
    ## μ = 3, σ = 1
+
+if (random.randint(1,2) == 1):
+  print("Heads")
+else:
+  print("Tails")
 ```
 
 
