@@ -3,6 +3,11 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
+
+plt.xlabel("x axis")
+plt.ylabel("y axis")
+plt.xscale('linear')
+
 ```
 # Line Plot
 ```Python
@@ -12,6 +17,11 @@ fig = plt.figure()
 plt.plot([1,2,3,4])
 plt.ylabel('some numbers')
 fig.savefig("plot.png")
+
+
+xvalues = range(1,30,2)
+plt.plot(xvalues, [x**2 for x in xvalues], linestyle = '--', color = 'k', label = "x2")
+
 ```
 # Bar Plot
 ```python
