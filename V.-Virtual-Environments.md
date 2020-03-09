@@ -20,3 +20,15 @@ $ source test/bin/activate
 ```
 The name of the current virtual environment will now appear on the left of the prompt.
 Package installation will be placed in the isolated 'test' folder.
+
+```python
+# Virtual environment louncher for testings
+# To create a new virtual environment, open a terminal and run the following command:
+# python3 -m venv weatherterm
+# . weatherterm/bin/activate
+
+virtualenv -p python3 venv
+. venv/bin/activate
+
+pip3 install numpy
+```
