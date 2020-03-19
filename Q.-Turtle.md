@@ -3,7 +3,7 @@
 import turtle
 
 #  Screen
-screen = turtle.screen()
+screen = turtle.Screen()
 screen.bgcolor("yellow")
   # Back Ground COLOR
 
