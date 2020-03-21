@@ -32,6 +32,7 @@ turtle.pensize(3)
 # Rotate
 turtle.right(120)  # Turns right 120ª
 turtle.left(90)    # Turns left 90ª
+x.rt(10)           # Right Turn 10º
 
 # Move forward
 turtle.forward(50) # Forward 50 steps
