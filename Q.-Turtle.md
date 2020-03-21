@@ -58,3 +58,9 @@ z.seth(2*360/3)
 
 turtle.exitonclick() 
 
+```
+
+## Valid colors
+```
+color = ["black", "blue", "green", "red"]
+x.color(color)
