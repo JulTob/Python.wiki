@@ -61,6 +61,6 @@ turtle.exitonclick()
 ```
 
 ## Valid colors
-```
+```python
 color = ["black", "blue", "green", "red"]
 x.color(color)
