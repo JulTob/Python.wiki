@@ -29,6 +29,11 @@ turtle.pendown()   # Pen down, it does write. Default
 
 turtle.pensize(3)
 
+# Speed
+speed(0) # Immediate
+speed(1) # Slowest
+speed(10) # try it
+
 # Rotate
 turtle.right(120)  # Turns right 120ª
 turtle.left(90)    # Turns left 90ª
