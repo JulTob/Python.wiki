@@ -104,7 +104,8 @@ f = open("demofile.txt", "rt")
  To read the text file, pass in          rt
  To overwrite the file, pass in          w
  To append to the file, pass in          a
- To create a file, error if exist     file.close() file.close() file.close()   x
+ To create a file, error if exist        x
+ file.close() file.close() file.close()
 ```
  ***
 ```python
