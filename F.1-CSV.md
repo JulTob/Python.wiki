@@ -110,3 +110,12 @@ with open("test.csv", mode="w", newline="") as f:
    writer.writerow( ["Name","City"] )
    writer.writerow( ["Craig Lou", "Taiwan"] )
 ```
+
+```python
+# Reading from CSV file
+import csv
+with open("test.csv", mode="r") as f:
+   reader = csv.reader(f, delimiter=",")
+   for row in reader:
+      print(row)
+```
