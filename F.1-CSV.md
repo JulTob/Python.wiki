@@ -1,5 +1,7 @@
-## `import csv`
-Types of files
+# `import csv`
+Coma (or colon) separated Values
+
+#  Types of files
 ```python
 w    write and overwrite if exists
 x    Create, and crash if exists
@@ -98,4 +100,13 @@ This method only works for text-based files. First open the file (File -> Open) 
 import sys
 data = sys.stdin.read()
 print(data)
+```
+
+```python
+# opening/creating and writing to a CSV file
+import csv
+with open("test.csv", mode="w", newline="") as f:
+   writer = csv.writer(f, delimiter=",")
+   writer.writerow( ["Name","City"] )
+   writer.writerow( ["Craig Lou", "Taiwan"] )
 ```
