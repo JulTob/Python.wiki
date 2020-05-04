@@ -1,10 +1,10 @@
 # 🐍 Open
 
-🐍 When we want to read or write a file (say on your hard drive), we first must open the file. Opening the file communicates with your operating system, which knows where the data for each file is stored. 
+* 🐍 When we want to read or write a file (say on your hard drive), we first must open the file. Opening the file communicates with your operating system, which knows where the data for each file is stored. 
 
-🐍 If the open is successful, the operating system returns us a file handle. The file handle is not the actual data.
+* 🐍 If the open is successful, the operating system returns us a file handle. The file handle is not the actual data.
 
-🐍 If the file does not exist, open will fail.
+* 🐍 If the file does not exist, open will fail.
 
 ```python
 MyF = open(“filename.txt”)
@@ -92,12 +92,12 @@ f = open("demofile.txt", "rt")
 ### Modes
 ```python
  To read the file, pass in               r
- To read and write the file, pass in     r+
+ To read and write the file, pass in     r+  w+
  To read the binary file, pass in        rb
  To read the text file, pass in          rt
  To overwrite the file, pass in          w
  To append to the file, pass in          a
- To create a file, error if exist     file.close()file.close()file.close()   x
+ To create a file, error if exist     file.close() file.close() file.close()   x
 ```
  ***
 ```python
