@@ -50,7 +50,7 @@ file.close()
 
 ```
 
-# ✍🏼 Write
+# ✍ Write
 ```python
 file = open("ToDo.txt","w")
 file.write("Jane\n")
@@ -64,6 +64,13 @@ file = open("ToDo.txt","r")
 line = file.readline()
 print(file.read())
 file.close()
+```
+```python
+file = open("ToDo.txt","r")
+line = file.readline()
+data = file.read()
+file.close()
+print(data)
 ```
 # 📑 Append
 ```python
