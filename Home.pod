@@ -21,7 +21,7 @@
 </p>
 <p class="c2">
 <span class="c0">
-🛠 Contains Object Oriented and Functional Programming..</span>
+🛠 Contains Object Oriented and Functional Programming.</span>
 </p>
 
 <p class="c2">
