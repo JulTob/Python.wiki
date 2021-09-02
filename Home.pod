@@ -34,7 +34,10 @@
 </span>
 
 
-<h4> ℹ️ To get some help about a function of python write </h4>
+<h4> ℹ️ To get some help </h4>
+<p class="c2 c5">
+about a function of python write 
+</p>
 
 <code> help(functionName)
 
