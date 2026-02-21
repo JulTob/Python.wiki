@@ -1,12 +1,9 @@
-Got you. One idea → one paragraph, and one emoji per paragraph, all Monty-Python-coded (feet, parrots, absurd props), while the text stays clean + pedagogic.
 
-⸻
-
-What is Python?
+# What is Python?
 
 🦶 Python is a popular, general-purpose programming language, originally named after the Monty Python comedy group.
 
-📜 It was created by Guido van Rossum and first released in 1991.
+📜 It was created by `Guido van Rossum` and first released in 1991.
 
 🧠 Python’s core philosophy is readability: it tries to make code feel like a clear description of an idea, instead of a puzzle made of symbols.
 
